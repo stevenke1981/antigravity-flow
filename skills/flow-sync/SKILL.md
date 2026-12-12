@@ -21,7 +21,7 @@ Keep the `antigravity-flow` plugin synchronized with the live **Google Flow** we
    - **Add** newly launched models, modes, tools, or workflows (creating a new skill if a major standalone capability emerges).
    - **Fix** renamed buttons, changed navigation paths, updated credit costs, and altered settings popovers.
    - **Prune** features, models (e.g., retired `Leaving <Date>` models), and controls that no longer exist in the live UI so agents never waste steps hunting for dead elements.
-4. **English-Only Repository**: Keep all plugin source files (`plugin.json`, `README.md`, `rules/`, `skills/`, `references/`) strictly in English.
+4. **English-Only Plugin Sources**: Keep all plugin source files (`plugin.json`, `README.md`, `rules/`, `skills/`, `references/`) strictly in English. The only exception is the user-facing translation `README.zh-TW.md`, which must stay in Traditional Chinese and be kept in sync with `README.md`.
 
 ## Workflow
 
@@ -63,13 +63,14 @@ Apply targeted edits across the plugin:
 - Update `rules/AGENTS.md` if entry URLs, auth signals, credit-gating actions, or sandbox constraints changed.
 - Update `skills/flow-director/`, `skills/flow-ingredients/`, `skills/flow-generate/`, `skills/flow-scene-builder/`, and `skills/flow-tools/` (and their `references/`) to reflect all **Added** and **Changed** items and **delete** all **Removed / Obsolete** instructions.
 - If Flow introduced a major new top-level capability that does not fit any existing skill, scaffold a new `skills/flow-<capability>/SKILL.md` and document it in `README.md`.
+- Mirror every user-visible change in `README.md` (skills, modes, models, deprecations, download tiers) into `README.zh-TW.md`.
 - Update `plugin.json` (`version` bump if appropriate, `description`, `suggestedPrompts`) and update the baseline snapshot date (`YYYY-MM-DD`) and changelog notes in [Audit Checklist](./references/audit-checklist.md).
 - Prune every model whose `Leaving <Date>` has already passed from all skills and references, and remove it from the checklist's Active Deprecations list.
 
 ### Step 5: Verify Integrity & Plugin Discovery
 
 Run both checks before reporting completion:
-1. **English-only check**: Verify zero CJK/non-English characters exist in the plugin repository.
+1. **English-only check**: Verify zero CJK/non-English characters exist in the plugin repository, excluding `README.zh-TW.md` (and the language-switch link in `README.md`).
 2. **Plugin validation**: Run `agy plugin validate <plugin-dir> --strict` and confirm it passes with all expected skills and `rules/AGENTS.md` discovered.
 
 ### Step 6: Report the Sync Changelog

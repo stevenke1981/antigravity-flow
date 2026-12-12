@@ -1,5 +1,7 @@
 # Antigravity Flow (`antigravity-flow`)
 
+**English** | [繁體中文](./README.zh-TW.md)
+
 An Antigravity plugin that packages **Google Flow** ([flow.google.com](https://flow.google.com)) as a modular AI filmmaking and creative-tools workflow powered by Antigravity's built-in `browser` subagent — with zero external MCP servers or local Playwright daemons required.
 
 ## Installation
